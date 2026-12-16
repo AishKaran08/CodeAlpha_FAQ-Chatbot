@@ -10,7 +10,7 @@ Built using **Python, NLP techniques, TF-IDF, Cosine Similarity, and Streamlit**
 
 ## ✨ Features
 
-- **150 FAQs:** Covers common e-commerce customer queries.
+- **FAQs:** Covers common e-commerce customer queries.
 - **Intelligent Question Matching:** Uses TF-IDF vectorization and Cosine Similarity to identify relevant answers.
 - **Interactive Chat Interface:** Allows customers to ask questions naturally.
 - **Category-Based Navigation:** Helps users explore frequently asked questions by topic.
