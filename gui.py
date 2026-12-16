@@ -2,7 +2,7 @@ import html
 
 import streamlit as st
 
-from chatbot import faqs, get_response
+from chatbot import get_response
 
 
 st.set_page_config(
@@ -58,7 +58,6 @@ st.markdown(
     }
 
     .nb-header,
-    .tracker-card,
     .chat-window {
         border: var(--line);
         border-radius: 10px;
@@ -175,110 +174,7 @@ st.markdown(
         white-space: nowrap;
     }
 
-    .tracker-card {
-        overflow: hidden;
-        min-height: 450px;
-    }
-
-    .panel-heading {
-        padding: 14px 15px;
-        border-bottom: 2px solid var(--ink);
-        background: #fffef9;
-        font-size: 17px;
-        font-weight: 900;
-        letter-spacing: -.025em;
-    }
-
-    .tracker-content {
-        padding: 16px;
-    }
-
-    .mini-heading {
-        margin: 1px 0 9px;
-        font-size: 12px;
-        font-weight: 900;
-        letter-spacing: .055em;
-    }
-
-    .participant-row {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        min-height: 40px;
-        margin-bottom: 8px;
-        padding: 7px 9px;
-        border: 2px solid var(--ink);
-        border-radius: 7px;
-        background: white;
-        font-size: 12px;
-        font-weight: 800;
-    }
-
-    .participant-row.ai {
-        background: #fff9d9;
-    }
-
-    .participant-row .participant-status {
-        margin-left: auto;
-        color: #16783b;
-        font-size: 10px;
-        font-weight: 900;
-    }
-
-    .tracker-divider {
-        height: 2px;
-        margin: 15px 0;
-        background: var(--ink);
-        opacity: .16;
-    }
-
-    .faq-counter {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px;
-        border: 2px solid var(--ink);
-        border-radius: 7px;
-        background: var(--yellow);
-        box-shadow: 3px 3px 0 var(--ink);
-    }
-
-    .faq-counter strong {
-        font-family: "Arial Black", Arial, sans-serif;
-        font-size: 28px;
-        line-height: 1;
-    }
-
-    .faq-counter span {
-        font-size: 11px;
-        font-weight: 900;
-        line-height: 1.2;
-        text-transform: uppercase;
-    }
-
-    .index-track {
-        height: 12px;
-        margin: 12px 0 6px;
-        overflow: hidden;
-        border: 2px solid var(--ink);
-        border-radius: 6px;
-        background: white;
-    }
-
-    .index-track span {
-        display: block;
-        width: 100%;
-        height: 100%;
-        background: var(--green);
-    }
-
-    .index-caption {
-        color: var(--muted);
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: .04em;
-    }
-
+    [data-testid="stVerticalBlockBorderWrapper"]:has(.order-panel-title),
     [data-testid="stVerticalBlockBorderWrapper"]:has(.topic-panel-title) {
         border: var(--line) !important;
         border-radius: 9px !important;
@@ -294,16 +190,12 @@ st.markdown(
         letter-spacing: .055em;
     }
 
-    .tracker-note {
-        margin-top: 16px;
-        padding: 10px;
-        border: 2px solid var(--ink);
-        border-radius: 7px;
-        background: var(--green);
-        box-shadow: 3px 3px 0 var(--ink);
-        font-size: 11px;
-        font-weight: 800;
-        line-height: 1.35;
+    .order-panel-title {
+        margin: 0 0 9px;
+        font-family: "Arial Black", Arial, sans-serif;
+        font-size: 16px;
+        font-weight: 900;
+        letter-spacing: -.025em;
     }
 
     .chat-heading {
@@ -433,23 +325,6 @@ st.markdown(
         background: var(--purple);
     }
 
-    .quick-heading {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 8px;
-        margin: 16px 1px 8px;
-        font-size: 13px;
-        font-weight: 900;
-        letter-spacing: .035em;
-    }
-
-    .quick-heading span {
-        color: var(--muted);
-        font-size: 9px;
-        letter-spacing: .08em;
-    }
-
     div[data-testid="stButton"] > button {
         min-height: 38px;
         border: 2px solid var(--ink);
@@ -499,8 +374,22 @@ st.markdown(
         font-size: 14px;
     }
 
+    div[data-testid="stTextInput"] label {
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 800;
+    }
+
     div[data-testid="stTextInput"] input::placeholder {
         color: #6b675e;
+    }
+
+    div[data-testid="stAlert"] {
+        border: 2px solid var(--ink);
+        border-radius: 7px;
+        background: #fff3bd;
+        box-shadow: 3px 3px 0 var(--ink);
+        color: var(--ink);
     }
 
     div[data-testid="stFormSubmitButton"] > button {
@@ -543,17 +432,13 @@ st.markdown(
             padding: .8rem .85rem 1rem;
         }
 
-        [data-testid="stHorizontalBlock"]:has(.tracker-card) {
+        [data-testid="stHorizontalBlock"]:has(.order-panel-title) {
             flex-direction: column;
         }
 
-        [data-testid="stHorizontalBlock"]:has(.tracker-card) > [data-testid="stColumn"] {
+        [data-testid="stHorizontalBlock"]:has(.order-panel-title) > [data-testid="stColumn"] {
             width: 100% !important;
             flex: 1 1 100% !important;
-        }
-
-        .tracker-card {
-            min-height: 0;
         }
 
         .chat-window {
@@ -662,7 +547,6 @@ st.markdown(
             <span>★ SHOPPING SUPPORT // LIVE CHAT</span>
             <span class="header-context">
                 <span class="meta-chip">👤 YOU (GUEST)</span>
-                <span class="meta-chip">📚 {len(faqs)} FAQS LOADED</span>
             </span>
         </div>
     </div>
@@ -671,7 +555,7 @@ st.markdown(
 )
 
 
-tracker_col, chat_col = st.columns([0.82, 2.3], gap="medium")
+sidebar_col, chat_col = st.columns([0.82, 2.3], gap="medium")
 selected_question = None
 popular_topics = [
     ("📦 ORDERS", "How can I track my order?"),
@@ -680,30 +564,45 @@ popular_topics = [
     ("💳 PAYMENTS", "What payment methods are accepted?"),
 ]
 
-with tracker_col:
-    st.markdown(
-        f"""
-        <div class="tracker-card">
-            <div class="panel-heading">⚡ SESSION TRACKER</div>
-            <div class="tracker-content">
-                <div class="mini-heading">PARTICIPANTS</div>
-                <div class="participant-row ai">🤖 SHOP EASE (AI)<span class="participant-status">● ONLINE</span></div>
-                <div class="participant-row">👤 YOU (GUEST)<span class="participant-status">ACTIVE</span></div>
-                <div class="tracker-divider"></div>
-                <div class="mini-heading">FAQ DATABASE</div>
-                <div class="faq-counter">
-                    <strong>{len(faqs)}</strong>
-                    <span>questions<br>ready to search</span>
-                </div>
-                <div class="index-track"><span></span></div>
-                <div class="index-caption">FAQ INDEX LOADED · READY</div>
-                <div class="tracker-divider"></div>
-                <div class="tracker-note">✦ Ask a question or choose a quick topic to get started.</div>
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+with sidebar_col:
+    with st.form("order_lookup_form"):
+        st.markdown(
+            '<div class="order-panel-title">📦 ORDER LOOKUP</div>',
+            unsafe_allow_html=True,
+        )
+        order_id = st.text_input(
+            "Order ID",
+            placeholder="Enter your order ID",
+            key="order_lookup_id",
+        )
+        registered_email = st.text_input(
+            "Registered Email Address",
+            placeholder="Email used at checkout",
+            key="order_lookup_email",
+        )
+        order_lookup_submitted = st.form_submit_button(
+            "Track Order",
+            use_container_width=True,
+        )
+
+    if order_lookup_submitted:
+        if not order_id.strip() or not registered_email.strip():
+            st.warning("Enter both your Order ID and registered email address.")
+        else:
+            st.info(
+                "Order lookup is not connected yet, so we can't retrieve a tracking "
+                "status. You can still ask order questions in the FAQ chat."
+            )
+
+    if st.button(
+        "☎ Talk to Support",
+        key="talk_to_support",
+        use_container_width=True,
+    ):
+        st.info(
+            "Support escalation is not connected yet. Please use the FAQ chat "
+            "below for self-service answers."
+        )
 
     with st.container(border=True):
         st.markdown(
@@ -730,7 +629,7 @@ with chat_col:
             f"""
             <div class="chat-heading">
                 <span>🤖 SHOP_BOT // LIVE FAQ CHAT</span>
-                <span class="chat-status">● ONLINE · {len(faqs)} FAQS</span>
+                <span class="chat-status">● ONLINE</span>
             </div>
             """,
             unsafe_allow_html=True,
@@ -749,9 +648,8 @@ with chat_col:
             <div class="message-avatar">🤖</div>
             <div class="welcome-card">
                 <div>
-                    <h2>WELCOME TO THE YEAR 2026!</h2>
-                    <p>Your ShopEase assistant is ready. Ask about orders, delivery,
-                    payments, returns, or products and I’ll search the FAQ database.</p>
+                    <h2>How can we help with your order?</h2>
+                    <p>Find answers about orders, payments, delivery and returns.</p>
                 </div>
             </div>
         </div>
@@ -776,24 +674,6 @@ with chat_col:
         f'<div class="chat-window">{chat_content}</div>',
         unsafe_allow_html=True,
     )
-
-    st.markdown(
-        '<div class="quick-heading">⚡ QUICK FAQ ACCESS'
-        '<span>SELECT A QUESTION TO START</span></div>',
-        unsafe_allow_html=True,
-    )
-
-    suggestions = [
-        ("📦 Track my order", "How can I track my order?"),
-        ("🚚 Delivery time", "How long does delivery take?"),
-        ("↩️ Return policy", "What is the return policy?"),
-        ("💳 Payment methods", "What payment methods are accepted?"),
-    ]
-
-    for column, (label, question) in zip(st.columns(len(suggestions)), suggestions):
-        with column:
-            if st.button(label, key=f"suggestion_{label}", use_container_width=True):
-                selected_question = question
 
     with st.form("chat_form", clear_on_submit=True):
         input_col, send_col = st.columns([6, 1])
