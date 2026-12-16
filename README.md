@@ -128,7 +128,7 @@ The application is deployed using **Streamlit Community Cloud** and connected to
 
 Live Application:
 
-**https://faq-chatbot-a9clxtwwm7uxfj8tvssum5.streamlit.app/**
+**https://faq-chatbot-shopease.streamlit.app/**
 
 Changes pushed to the GitHub `main` branch can trigger automatic redeployment.
 
