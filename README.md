@@ -6,7 +6,7 @@ Built using **Python, NLP techniques, TF-IDF, Cosine Similarity, and Streamlit**
 
 ## 🌐 Live Demo
 
-**[Try ShopEase FAQ Chatbot](https://faq-chatbot-a9clxtwwm7uxfj8tvssum5.streamlit.app/)**
+**[Try ShopEase FAQ Chatbot](https://faq-chatbot-shopease.streamlit.app/)**
 
 ## ✨ Features
 
