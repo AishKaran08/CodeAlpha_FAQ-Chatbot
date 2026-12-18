@@ -1,6 +1,6 @@
 # 🛍️ ShopEase – E-Commerce FAQ Chatbot
 
-An intelligent, interactive FAQ chatbot designed to help customers quickly find answers to common e-commerce queries related to orders, payments, shipping, returns, refunds, and more.
+An Interactive and simple FAQ chatbot designed to help customers quickly find answers to common e-commerce queries related to orders, payments, shipping, returns, refunds, and more.
 
 Built using **Python, NLP techniques, TF-IDF, Cosine Similarity, and Streamlit**, this chatbot provides a user-friendly interface and automated customer support using a dataset of 150 frequently asked questions.
 
