@@ -6,7 +6,7 @@ from chatbot import get_response
 
 
 st.set_page_config(
-    page_title="ShopEase | FAQ Chat",
+    page_title="CartEase | FAQ Assistant",
     page_icon="🛒",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -535,8 +535,8 @@ st.markdown(
         <div class="header-main">
             <div class="brand-icon">🛒</div>
             <div class="header-title">
-                <h1>SHOP EASE // FAQ ASSISTANT</h1>
-                <p>Live shopping support · Customer help desk</p>
+                <h1>CARTEASE // FAQ ASSISTANT</h1>
+                <p>LIVE SHOPPING SUPPORT · CUSTOMER HELP DESK</p>
             </div>
             <div class="header-badges">
                 <span class="badge badge-yellow">FAQ CHAT</span>
@@ -628,7 +628,7 @@ with chat_col:
         st.markdown(
             f"""
             <div class="chat-heading">
-                <span>🤖 SHOP_BOT // LIVE FAQ CHAT</span>
+                <span>🤖 CARTEASE // LIVE FAQ CHAT</span>
                 <span class="chat-status">● ONLINE</span>
             </div>
             """,
@@ -700,7 +700,7 @@ if question and question.strip():
 st.markdown(
     """
     <div class="footer-line">
-        ★ SHOP EASE FAQ SUPPORT &nbsp;·&nbsp; YOUR SHOPPING QUESTIONS, ANSWERED
+        ★ CARTEASE FAQ SUPPORT &nbsp;·&nbsp; YOUR SHOPPING QUESTIONS, ANSWERED
         &nbsp;·&nbsp; ONLINE
     </div>
     """,
